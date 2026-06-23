@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stock Exchange</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Search Nasdaq Stocks</h1>
+
+      <div class="search-box">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Search for company stock symbol"
+        />
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <p id="loading" class="hidden">Loading...</p>
+
+      <ul id="results"></ul>
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
