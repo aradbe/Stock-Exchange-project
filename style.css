@@ -58,3 +58,33 @@ button {
 .hidden {
   display: none;
 }
+
+.company-header {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.company-logo {
+  width: 110px;
+  max-height: 80px;
+  object-fit: contain;
+}
+
+.description {
+  max-width: 500px;
+  line-height: 1.5;
+}
+
+.positive {
+  color: #21b455;
+}
+
+.negative {
+  color: #ff2d3d;
+}
+
+#stockChart {
+  margin-top: 50px;
+}

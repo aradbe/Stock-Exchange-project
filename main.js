@@ -1,4 +1,4 @@
-const API_KEY = "PUT_YOUR_API_KEY_HERE";
+const API_KEY = "j4HKIgZJRPwReaqgSCDzSw9vEz1G4kJd";
 
 const searchInput = document.getElementById("searchInput");
 const searchBtn = document.getElementById("searchBtn");
@@ -16,19 +16,27 @@ async function searchCompanies() {
   loading.classList.remove("hidden");
 
   try {
-    const url = `https://financialmodelingprep.com/api/v3/search?query=${query}&limit=10&exchange=NASDAQ&apikey=${API_KEY}`;
+    const url = `https://financialmodelingprep.com/stable/search-symbol?query=${query}&limit=10&exchange=NASDAQ&apikey=${API_KEY}`;
 
     const response = await fetch(url);
-    const companies = await response.json();
+    const data = await response.json();
 
-    renderResults(companies);
+    if (!response.ok || !Array.isArray(data)) {
+      throw new Error(
+        data["Error Message"] ||
+        data.message ||
+        `HTTP ${response.status}`
+      );
+    }
+
+    renderResults(data);
   } catch (error) {
     console.error(error);
-    results.innerHTML = "<li>Something went wrong</li>";
+    results.innerHTML = `<li>Something went wrong: ${error.message}</li>`;
   } finally {
     loading.classList.add("hidden");
   }
-}
+} // <-- THIS WAS MISSING
 
 function renderResults(companies) {
   results.innerHTML = "";
