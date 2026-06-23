@@ -42,7 +42,7 @@ class SearchForm {
         const results = await Promise.all(profilePromises);
         const profiles = results.map((result) => result[0]).filter(Boolean);
 
-        callback(profiles);
+        callback(profiles, query);;
       } catch (error) {
         console.error(error);
       } finally {

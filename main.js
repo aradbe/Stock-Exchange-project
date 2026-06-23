@@ -6,6 +6,6 @@ marquee.load();
 const form = new SearchForm(document.getElementById("form"), API_KEY);
 const results = new SearchResult(document.getElementById("results"));
 
-form.onSearch((companies) => {
-  results.renderResults(companies);
+form.onSearch((companies, query) => {
+  results.renderResults(companies, query);
 });

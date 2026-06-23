@@ -131,3 +131,7 @@ button {
     transform: translateX(-100%);
   }
 }
+
+.highlight {
+  background: yellow;
+}
