@@ -5,11 +5,12 @@ marquee.load();
 
 const form = new SearchForm(document.getElementById("form"), API_KEY);
 const results = new SearchResult(document.getElementById("results"));
+const compareList = new CompareList(document.getElementById("compareList"));
 
 form.onSearch((companies, query) => {
   results.renderResults(companies, query);
 });
 
 results.onCompare((company) => {
-  console.log("Compare clicked:", company);
+  compareList.addCompany(company);
 });

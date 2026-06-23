@@ -27,10 +27,16 @@ class SearchForm {
       this.loading.classList.remove("hidden");
 
       try {
-        const searchUrl = `https://financialmodelingprep.com/stable/search-symbol?query=${query}&limit=10&exchange=NASDAQ&apikey=${this.apiKey}`;
+        const searchUrl = `https://financialmodelingprep.com/stable/search-symbol?query=${query}&limit=3&exchange=NASDAQ&apikey=${this.apiKey}`;
 
         const searchResponse = await fetch(searchUrl);
         const companies = await searchResponse.json();
+
+        if (!searchResponse.ok || !Array.isArray(companies)) {
+          throw new Error(
+            "Search API limit reached. Wait a bit and try again.",
+          );
+        }
 
         const symbols = companies.map((company) => company.symbol);
 
@@ -42,7 +48,7 @@ class SearchForm {
         const results = await Promise.all(profilePromises);
         const profiles = results.map((result) => result[0]).filter(Boolean);
 
-        callback(profiles, query);;
+        callback(profiles, query);
       } catch (error) {
         console.error(error);
       } finally {

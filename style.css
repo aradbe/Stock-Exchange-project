@@ -149,3 +149,22 @@ button {
   margin-left: auto;
   background: #222;
 }
+
+.compare-list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.compare-chip {
+  margin-right: 8px;
+  background: #555;
+}
+
+#comparePageBtn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
