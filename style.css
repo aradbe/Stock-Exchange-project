@@ -168,3 +168,20 @@ button {
   background: #aaa;
   cursor: not-allowed;
 }
+
+.compare-results {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.compare-card {
+  flex: 1;
+  padding: 20px;
+  border: 1px solid #ddd;
+  text-align: center;
+}
+
+.compare-card h2 {
+  font-size: 24px;
+}
