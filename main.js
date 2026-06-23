@@ -9,3 +9,7 @@ const results = new SearchResult(document.getElementById("results"));
 form.onSearch((companies, query) => {
   results.renderResults(companies, query);
 });
+
+results.onCompare((company) => {
+  console.log("Compare clicked:", company);
+});

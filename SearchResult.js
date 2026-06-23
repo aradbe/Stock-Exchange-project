@@ -1,6 +1,11 @@
 class SearchResult {
   constructor(element) {
     this.element = element;
+    this.compareCallback = null;
+  }
+
+  onCompare(callback) {
+    this.compareCallback = callback;
   }
 
   highlight(text, query) {
@@ -22,12 +27,24 @@ class SearchResult {
       const highlightedSymbol = this.highlight(company.symbol, query);
 
       li.innerHTML = `
-        <a href="company.html?symbol=${company.symbol}" class="result-item">
-          <img src="${image}" alt="${company.companyName} logo" class="result-logo" />
-          <span>${highlightedName} (${highlightedSymbol})</span>
-          <span class="${changeClass}">${change}%</span>
-        </a>
+        <div class="result-item">
+          <a href="company.html?symbol=${company.symbol}" class="result-link">
+            <img src="${image}" alt="${company.companyName} logo" class="result-logo" />
+            <span>${highlightedName} (${highlightedSymbol})</span>
+            <span class="${changeClass}">${change}%</span>
+          </a>
+
+          <button class="compare-btn">Compare</button>
+        </div>
       `;
+
+      const compareBtn = li.querySelector(".compare-btn");
+
+      compareBtn.addEventListener("click", () => {
+        if (this.compareCallback) {
+          this.compareCallback(company);
+        }
+      });
 
       this.element.appendChild(li);
     });

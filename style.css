@@ -135,3 +135,17 @@ button {
 .highlight {
   background: yellow;
 }
+
+.result-link {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  color: #2f38ff;
+  text-decoration: none;
+}
+
+.compare-btn {
+  margin-left: auto;
+  background: #222;
+}
