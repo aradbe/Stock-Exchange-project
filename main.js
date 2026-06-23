@@ -8,47 +8,60 @@ const loading = document.getElementById("loading");
 async function searchCompanies() {
   const query = searchInput.value.trim();
 
-  if (!query) {
-    return;
-  }
+  if (!query) return;
 
   results.innerHTML = "";
   loading.classList.remove("hidden");
 
   try {
-    const url = `https://financialmodelingprep.com/stable/search-symbol?query=${query}&limit=10&exchange=NASDAQ&apikey=${API_KEY}`;
+    const searchUrl = `https://financialmodelingprep.com/stable/search-symbol?query=${query}&limit=10&exchange=NASDAQ&apikey=${API_KEY}`;
 
-    const response = await fetch(url);
-    const data = await response.json();
+    const searchResponse = await fetch(searchUrl);
+    const companies = await searchResponse.json();
 
-    if (!response.ok || !Array.isArray(data)) {
-      throw new Error(
-        data["Error Message"] ||
-        data.message ||
-        `HTTP ${response.status}`
-      );
+    if (!searchResponse.ok || !Array.isArray(companies)) {
+      throw new Error("Search failed");
     }
 
-    renderResults(data);
+    const symbols = companies.map((company) => company.symbol).join(",");
+
+    const profileUrl = `https://financialmodelingprep.com/stable/profile?symbol=${symbols}&apikey=${API_KEY}`;
+
+    const profileResponse = await fetch(profileUrl);
+    const profiles = await profileResponse.json();
+
+    if (!profileResponse.ok || !Array.isArray(profiles)) {
+      throw new Error("Profile data failed");
+    }
+
+    renderResults(profiles);
   } catch (error) {
     console.error(error);
     results.innerHTML = `<li>Something went wrong: ${error.message}</li>`;
   } finally {
     loading.classList.add("hidden");
   }
-} // <-- THIS WAS MISSING
+}
 
 function renderResults(companies) {
   results.innerHTML = "";
 
   companies.forEach((company) => {
+    console.log(company); // <- ADD THIS
+
     const li = document.createElement("li");
 
+    const image = company.image || "https://via.placeholder.com/50";
+    const change = company.changePercentage || company.changesPercentage || 0;
+    const changeClass = change >= 0 ? "positive" : "negative";
+
     li.innerHTML = `
-      <a href="company.html?symbol=${company.symbol}">
-        ${company.name} (${company.symbol})
-      </a>
-    `;
+  <a href="company.html?symbol=${company.symbol}" class="result-item">
+    <img src="${image}" alt="${company.companyName} logo" class="result-logo" />
+    <span>${company.companyName} (${company.symbol})</span>
+    <span class="${changeClass}">${change}%</span>
+  </a>
+`;
 
     results.appendChild(li);
   });

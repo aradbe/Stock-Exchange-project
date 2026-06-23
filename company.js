@@ -15,7 +15,7 @@ async function loadCompanyPage() {
   }
 
   try {
-    const profileUrl = `https://financialmodelingprep.com/stable/profile?symbol=${symbol}&apikey=${API_KEY}`;
+    const profileUrl = `https://financialmodelingprep.com/stable/profile?symbol=${company.symbol}&apikey=${API_KEY}`;
     const historyUrl = `https://financialmodelingprep.com/stable/historical-price-eod/light?symbol=${symbol}&apikey=${API_KEY}`;
     const profileResponse = await fetch(profileUrl);
     const profileData = await profileResponse.json();
